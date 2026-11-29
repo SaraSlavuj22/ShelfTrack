@@ -8,6 +8,7 @@ public class HomeController : Controller
     /// Index - prikazuje pocetnu stranu
     public IActionResult Index()
     {
+        // Testiranje push Janko Jovicic
         return View();
     }
 }
