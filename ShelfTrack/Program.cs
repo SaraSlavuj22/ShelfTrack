@@ -1,4 +1,8 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using ShelfTrack.Data;
+using ShelfTrack.Models;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
@@ -8,7 +12,23 @@ builder.Services.AddControllersWithViews(options =>
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
 });
 
+// Baza podataka (SQLite) i hesiranje lozinki
+builder.Services.AddDbContext<AppDbContext>(options =>
+{
+    options.UseSqlite(builder.Configuration.GetConnectionString("Default"));
+});
+builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
+
 WebApplication app = builder.Build();
+
+// Primena migracija i pocetni podaci pri pokretanju
+using (IServiceScope scope = app.Services.CreateScope())
+{
+    AppDbContext db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    IPasswordHasher<User> hasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher<User>>();
+    db.Database.Migrate();
+    DbSeeder.Seed(db, hasher);
+}
 
 app.UseStaticFiles();
 app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
