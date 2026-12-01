@@ -3,10 +3,10 @@
     public class Loan
     {
         public int Id { get; set; }
-        public int CollectionItemId { get; set; }
-        public CollectionItem CollectionItem { get; set; }
-        public int ContactId { get; set; }
-        public Contact Contact { get; set; }
+        public int BookCopyId { get; set; }
+        public BookCopy BookCopy { get; set; }
+        public int BorrowerId { get; set; }
+        public Borrower Borrower { get; set; }
         public DateTime LentOn { get; set; } = DateTime.Today;
         public DateTime? DueDate { get; set; }
         public DateTime? ReturnedOn { get; set; }

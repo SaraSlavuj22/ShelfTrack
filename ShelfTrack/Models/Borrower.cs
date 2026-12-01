@@ -2,7 +2,7 @@
 
 namespace ShelfTrack.Models
 {
-    public class Contact
+    public class Borrower
     {
         public int Id { get; set; }
         public int UserId { get; set; }
@@ -18,7 +18,7 @@ namespace ShelfTrack.Models
         public string Note { get; set; }
         public List<Loan> Loans { get; set; } = new List<Loan>();
 
-        /// FullName - ime i prezime kontakta u jednom stringu
+        /// FullName - ime i prezime pozajmljivaca u jednom stringu
         public string FullName()
         {
             if (LastName == "")

@@ -20,6 +20,6 @@ namespace ShelfTrack.Models
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
-        public List<CollectionItem> CollectionItems { get; set; } = new List<CollectionItem>();
+        public List<BookCopy> BookCopies { get; set; } = new List<BookCopy>();
     }
 }

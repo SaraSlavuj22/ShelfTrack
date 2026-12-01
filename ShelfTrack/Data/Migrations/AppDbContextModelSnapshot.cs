@@ -45,7 +45,7 @@ namespace ShelfTrack.Data.Migrations
                     b.ToTable("Books");
                 });
 
-            modelBuilder.Entity("ShelfTrack.Models.CollectionItem", b =>
+            modelBuilder.Entity("ShelfTrack.Models.BookCopy", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -84,10 +84,10 @@ namespace ShelfTrack.Data.Migrations
                     b.HasIndex("UserId", "BookId")
                         .IsUnique();
 
-                    b.ToTable("CollectionItems");
+                    b.ToTable("BookCopies");
                 });
 
-            modelBuilder.Entity("ShelfTrack.Models.Contact", b =>
+            modelBuilder.Entity("ShelfTrack.Models.Borrower", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -117,7 +117,7 @@ namespace ShelfTrack.Data.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Contacts");
+                    b.ToTable("Borrowers");
                 });
 
             modelBuilder.Entity("ShelfTrack.Models.Loan", b =>
@@ -126,10 +126,10 @@ namespace ShelfTrack.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("CollectionItemId")
+                    b.Property<int>("BookCopyId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("ContactId")
+                    b.Property<int>("BorrowerId")
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime?>("DueDate")
@@ -146,9 +146,9 @@ namespace ShelfTrack.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CollectionItemId");
+                    b.HasIndex("BookCopyId");
 
-                    b.HasIndex("ContactId");
+                    b.HasIndex("BorrowerId");
 
                     b.ToTable("Loans");
                 });
@@ -186,7 +186,7 @@ namespace ShelfTrack.Data.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("ShelfTrack.Models.CollectionItem", b =>
+            modelBuilder.Entity("ShelfTrack.Models.BookCopy", b =>
                 {
                     b.HasOne("ShelfTrack.Models.Book", "Book")
                         .WithMany()
@@ -195,7 +195,7 @@ namespace ShelfTrack.Data.Migrations
                         .IsRequired();
 
                     b.HasOne("ShelfTrack.Models.User", "User")
-                        .WithMany("CollectionItems")
+                        .WithMany("BookCopies")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -205,7 +205,7 @@ namespace ShelfTrack.Data.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("ShelfTrack.Models.Contact", b =>
+            modelBuilder.Entity("ShelfTrack.Models.Borrower", b =>
                 {
                     b.HasOne("ShelfTrack.Models.User", null)
                         .WithMany()
@@ -216,36 +216,36 @@ namespace ShelfTrack.Data.Migrations
 
             modelBuilder.Entity("ShelfTrack.Models.Loan", b =>
                 {
-                    b.HasOne("ShelfTrack.Models.CollectionItem", "CollectionItem")
+                    b.HasOne("ShelfTrack.Models.BookCopy", "BookCopy")
                         .WithMany("Loans")
-                        .HasForeignKey("CollectionItemId")
+                        .HasForeignKey("BookCopyId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("ShelfTrack.Models.Contact", "Contact")
+                    b.HasOne("ShelfTrack.Models.Borrower", "Borrower")
                         .WithMany("Loans")
-                        .HasForeignKey("ContactId")
+                        .HasForeignKey("BorrowerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("CollectionItem");
+                    b.Navigation("BookCopy");
 
-                    b.Navigation("Contact");
+                    b.Navigation("Borrower");
                 });
 
-            modelBuilder.Entity("ShelfTrack.Models.CollectionItem", b =>
+            modelBuilder.Entity("ShelfTrack.Models.BookCopy", b =>
                 {
                     b.Navigation("Loans");
                 });
 
-            modelBuilder.Entity("ShelfTrack.Models.Contact", b =>
+            modelBuilder.Entity("ShelfTrack.Models.Borrower", b =>
                 {
                     b.Navigation("Loans");
                 });
 
             modelBuilder.Entity("ShelfTrack.Models.User", b =>
                 {
-                    b.Navigation("CollectionItems");
+                    b.Navigation("BookCopies");
                 });
 #pragma warning restore 612, 618
         }

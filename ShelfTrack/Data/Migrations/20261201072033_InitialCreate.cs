@@ -45,7 +45,7 @@ namespace ShelfTrack.Data.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "CollectionItems",
+                name: "BookCopies",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
@@ -61,15 +61,15 @@ namespace ShelfTrack.Data.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_CollectionItems", x => x.Id);
+                    table.PrimaryKey("PK_BookCopies", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_CollectionItems_Books_BookId",
+                        name: "FK_BookCopies_Books_BookId",
                         column: x => x.BookId,
                         principalTable: "Books",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_CollectionItems_Users_UserId",
+                        name: "FK_BookCopies_Users_UserId",
                         column: x => x.UserId,
                         principalTable: "Users",
                         principalColumn: "Id",
@@ -77,7 +77,7 @@ namespace ShelfTrack.Data.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Contacts",
+                name: "Borrowers",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
@@ -91,9 +91,9 @@ namespace ShelfTrack.Data.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Contacts", x => x.Id);
+                    table.PrimaryKey("PK_Borrowers", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Contacts_Users_UserId",
+                        name: "FK_Borrowers_Users_UserId",
                         column: x => x.UserId,
                         principalTable: "Users",
                         principalColumn: "Id",
@@ -106,8 +106,8 @@ namespace ShelfTrack.Data.Migrations
                 {
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
-                    CollectionItemId = table.Column<int>(type: "INTEGER", nullable: false),
-                    ContactId = table.Column<int>(type: "INTEGER", nullable: false),
+                    BookCopyId = table.Column<int>(type: "INTEGER", nullable: false),
+                    BorrowerId = table.Column<int>(type: "INTEGER", nullable: false),
                     LentOn = table.Column<DateTime>(type: "TEXT", nullable: false),
                     DueDate = table.Column<DateTime>(type: "TEXT", nullable: true),
                     ReturnedOn = table.Column<DateTime>(type: "TEXT", nullable: true),
@@ -117,18 +117,29 @@ namespace ShelfTrack.Data.Migrations
                 {
                     table.PrimaryKey("PK_Loans", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Loans_CollectionItems_CollectionItemId",
-                        column: x => x.CollectionItemId,
-                        principalTable: "CollectionItems",
+                        name: "FK_Loans_BookCopies_BookCopyId",
+                        column: x => x.BookCopyId,
+                        principalTable: "BookCopies",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Loans_Contacts_ContactId",
-                        column: x => x.ContactId,
-                        principalTable: "Contacts",
+                        name: "FK_Loans_Borrowers_BorrowerId",
+                        column: x => x.BorrowerId,
+                        principalTable: "Borrowers",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_BookCopies_BookId",
+                table: "BookCopies",
+                column: "BookId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_BookCopies_UserId_BookId",
+                table: "BookCopies",
+                columns: new[] { "UserId", "BookId" },
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_Books_Isbn13",
@@ -137,30 +148,19 @@ namespace ShelfTrack.Data.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_CollectionItems_BookId",
-                table: "CollectionItems",
-                column: "BookId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_CollectionItems_UserId_BookId",
-                table: "CollectionItems",
-                columns: new[] { "UserId", "BookId" },
-                unique: true);
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Contacts_UserId",
-                table: "Contacts",
+                name: "IX_Borrowers_UserId",
+                table: "Borrowers",
                 column: "UserId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Loans_CollectionItemId",
+                name: "IX_Loans_BookCopyId",
                 table: "Loans",
-                column: "CollectionItemId");
+                column: "BookCopyId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Loans_ContactId",
+                name: "IX_Loans_BorrowerId",
                 table: "Loans",
-                column: "ContactId");
+                column: "BorrowerId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Users_Email",
@@ -176,10 +176,10 @@ namespace ShelfTrack.Data.Migrations
                 name: "Loans");
 
             migrationBuilder.DropTable(
-                name: "CollectionItems");
+                name: "BookCopies");
 
             migrationBuilder.DropTable(
-                name: "Contacts");
+                name: "Borrowers");
 
             migrationBuilder.DropTable(
                 name: "Books");

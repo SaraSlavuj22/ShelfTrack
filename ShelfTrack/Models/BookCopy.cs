@@ -2,7 +2,7 @@
 
 namespace ShelfTrack.Models
 {
-    public class CollectionItem
+    public class BookCopy
     {
         public int Id { get; set; }
         public int UserId { get; set; }
