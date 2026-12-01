@@ -4,7 +4,7 @@ using static ShelfTrack.Models.Enums;
 
 namespace ShelfTrack.Data;
 
-/// DbSeeder - puni praznu bazu demo podacima (admin, test korisnik, knjige, kontakti, pozajmice)
+/// DbSeeder - puni praznu bazu demo podacima (admin, test korisnik, knjige, pozajmljivaci, pozajmice)
 public static class DbSeeder
 {
     /// Seed - izvrsava se samo kada tabela Users nema nijedan red
@@ -51,10 +51,10 @@ public static class DbSeeder
         }
         db.SaveChanges();
 
-        List<CollectionItem> items = new List<CollectionItem>();
+        List<BookCopy> items = new List<BookCopy>();
         for (int i = 0; i < 8; i++)
         {
-            CollectionItem item = new CollectionItem();
+            BookCopy item = new BookCopy();
             item.UserId = test.Id;
             item.BookId = books[i].Id;
             item.IsRead = i % 2 == 0;
@@ -68,10 +68,10 @@ public static class DbSeeder
                 item.Location = "Spavaća soba, polica 2";
             }
             items.Add(item);
-            db.CollectionItems.Add(item);
+            db.BookCopies.Add(item);
         }
 
-        Contact marko = new Contact();
+        Borrower marko = new Borrower();
         marko.UserId = test.Id;
         marko.FirstName = "Marko";
         marko.LastName = "Marković";
@@ -79,34 +79,34 @@ public static class DbSeeder
         marko.Email = "marko@example.com";
         marko.Note = "Kolega sa posla";
 
-        Contact jelena = new Contact();
+        Borrower jelena = new Borrower();
         jelena.UserId = test.Id;
         jelena.FirstName = "Jelena";
         jelena.LastName = "Jovanović";
         jelena.Email = "jelena@example.com";
 
-        db.Contacts.Add(marko);
-        db.Contacts.Add(jelena);
+        db.Borrowers.Add(marko);
+        db.Borrowers.Add(jelena);
         db.SaveChanges();
 
         Loan activeLoan = new Loan();
-        activeLoan.CollectionItemId = items[0].Id;
-        activeLoan.ContactId = marko.Id;
+        activeLoan.BookCopyId = items[0].Id;
+        activeLoan.BorrowerId = marko.Id;
         activeLoan.LentOn = DateTime.Today.AddDays(-10);
         activeLoan.DueDate = DateTime.Today.AddDays(20);
         items[0].Status = CopyStatus.Lent;
 
         Loan overdueLoan = new Loan();
-        overdueLoan.CollectionItemId = items[1].Id;
-        overdueLoan.ContactId = jelena.Id;
+        overdueLoan.BookCopyId = items[1].Id;
+        overdueLoan.BorrowerId = jelena.Id;
         overdueLoan.LentOn = DateTime.Today.AddDays(-45);
         overdueLoan.DueDate = DateTime.Today.AddDays(-15);
         overdueLoan.Note = "Obećala da vraća posle ispita";
         items[1].Status = CopyStatus.Lent;
 
         Loan returnedLoan = new Loan();
-        returnedLoan.CollectionItemId = items[2].Id;
-        returnedLoan.ContactId = marko.Id;
+        returnedLoan.BookCopyId = items[2].Id;
+        returnedLoan.BorrowerId = marko.Id;
         returnedLoan.LentOn = DateTime.Today.AddDays(-90);
         returnedLoan.DueDate = DateTime.Today.AddDays(-60);
         returnedLoan.ReturnedOn = DateTime.Today.AddDays(-62);

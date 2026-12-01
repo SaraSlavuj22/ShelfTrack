@@ -1,6 +1,26 @@
+@using ShelfTrack.Models
+@model List<Book>
 @{
     ViewData["Title"] = "Početna";
 }
 
 <h1>ShelfTrack</h1>
-<p class="lead">Evidencija kućne biblioteke i pozajmica: kome si dao knjigu, kada i do kada treba da je vrati.</p>
+<p class="lead">Evidencija kućne biblioteke i pozajmica.</p>
+
+<h2 class="h4 mt-4">Sve knjige (@Model.Count)</h2>
+<table class="table table-striped">
+    <thead>
+        <tr><th>Naslov</th><th>Autor</th><th>ISBN</th><th>Godina</th></tr>
+    </thead>
+    <tbody>
+        @foreach (Book book in Model)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.Author</td>
+                <td>@book.Isbn13</td>
+                <td>@book.PublishedYear</td>
+            </tr>
+        }
+    </tbody>
+</table>
