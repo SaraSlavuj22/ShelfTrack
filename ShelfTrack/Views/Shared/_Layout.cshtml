@@ -18,6 +18,10 @@
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Početna</a></li>
                 </ul>
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <li class="nav-item"><a class="nav-link" asp-controller="Borrowers" asp-action="Index">Pozajmljivači</a></li>
+                }
 
                 <ul class="navbar-nav ms-auto">
                     @if (User.Identity.IsAuthenticated)
