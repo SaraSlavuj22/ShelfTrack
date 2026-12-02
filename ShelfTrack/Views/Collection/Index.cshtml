@@ -1,0 +1,64 @@
+﻿@using ShelfTrack.Models
+@using ShelfTrack.Services
+@using static ShelfTrack.Models.Enums
+@model List<BookCopy>
+@{
+    ViewData["Title"] = "Moja kolekcija";
+    string selected = ViewBag.Status as string;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Moja kolekcija</h1>
+    <a class="btn btn-primary" asp-action="Add">+ Dodaj knjigu</a>
+</div>
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input name="search" value="@ViewBag.Search" class="form-control" placeholder="Pretraga po naslovu ili autoru" />
+    </div>
+    <div class="col-md-3">
+        <select name="status" class="form-select">
+            <option value="">Svi statusi</option>
+            @foreach (CopyStatus s in Enum.GetValues(typeof(CopyStatus)))
+            {
+                <option value="@s" selected="@(s.ToString() == selected)">@Labels.Status(s)</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-outline-primary">Traži</button>
+        <a class="btn btn-link" asp-action="Index">Poništi</a>
+    </div>
+</form>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">Nema knjiga za prikaz.</p>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr><th>Naslov</th><th>Autor</th><th>Status</th><th>Stanje</th><th>Lokacija</th><th>Pročitana</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (BookCopy copy in Model)
+            {
+                string badge = "bg-success";
+                if (copy.Status == CopyStatus.Lent) { badge = "bg-warning text-dark"; }
+                if (copy.Status == CopyStatus.Lost) { badge = "bg-secondary"; }
+                <tr>
+                    <td>@copy.Book.Title</td>
+                    <td>@copy.Book.Author</td>
+                    <td><span class="badge @badge">@Labels.Status(copy.Status)</span></td>
+                    <td>@Labels.Condition(copy.Condition)</td>
+                    <td>@copy.Location</td>
+                    <td>@(copy.IsRead ? "Da" : "Ne")</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@copy.Id">Izmeni</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
