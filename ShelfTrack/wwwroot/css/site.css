@@ -1,5 +1,280 @@
+/* ShelfTrack - jednostavna, cista tema preko Bootstrap 5.3 */
+
+:root {
+    --st-primary: #0f766e;
+    --st-primary-dark: #115e59;
+    --st-primary-soft: #e6f4f2;
+    --st-bg: #f5f6f8;
+    --st-border: #e5e7eb;
+    --st-text: #1f2937;
+    --st-muted: #6b7280;
+    --st-radius: 12px;
+    --bs-body-font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --bs-body-color: var(--st-text);
+    --bs-border-color: var(--st-border);
+    --bs-link-color: var(--st-primary);
+    --bs-link-color-rgb: 15, 118, 110;
+    --bs-link-hover-color: var(--st-primary-dark);
+    --bs-link-hover-color-rgb: 17, 94, 89;
+    --bs-primary: var(--st-primary);
+    --bs-primary-rgb: 15, 118, 110;
+    --bs-border-radius: 8px;
+    --bs-border-radius-lg: var(--st-radius);
+}
+
+body {
+    background-color: var(--st-bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* Dugmad u boji teme */
+.btn-primary {
+    --bs-btn-bg: var(--st-primary);
+    --bs-btn-border-color: var(--st-primary);
+    --bs-btn-hover-bg: var(--st-primary-dark);
+    --bs-btn-hover-border-color: var(--st-primary-dark);
+    --bs-btn-active-bg: var(--st-primary-dark);
+    --bs-btn-active-border-color: var(--st-primary-dark);
+    --bs-btn-disabled-bg: var(--st-primary);
+    --bs-btn-disabled-border-color: var(--st-primary);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--st-primary);
+    --bs-btn-border-color: var(--st-primary);
+    --bs-btn-hover-bg: var(--st-primary);
+    --bs-btn-hover-border-color: var(--st-primary);
+    --bs-btn-active-bg: var(--st-primary-dark);
+    --bs-btn-active-border-color: var(--st-primary-dark);
+}
+
+.btn {
+    font-weight: 500;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--st-primary);
+    box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.15);
+}
+
+.form-check-input:checked {
+    background-color: var(--st-primary);
+    border-color: var(--st-primary);
+}
+
+.form-label {
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+/* Navigacija */
+.st-navbar {
+    background: #fff;
+    border-bottom: 1px solid var(--st-border);
+}
+
+    .st-navbar .navbar-brand {
+        font-weight: 700;
+        color: var(--st-text);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+.st-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--st-primary);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.st-navbar .nav-link {
+    color: var(--st-muted);
+    font-weight: 500;
+    border-radius: 8px;
+    padding: 0.4rem 0.75rem !important;
+}
+
+    .st-navbar .nav-link:hover {
+        color: var(--st-text);
+        background: var(--st-bg);
+    }
+
+    .st-navbar .nav-link.active {
+        color: var(--st-primary);
+        background: var(--st-primary-soft);
+    }
+
+/* Kartice */
+.card {
+    --bs-card-bg: #fff;
+    border: 1px solid var(--st-border);
+    border-radius: var(--st-radius);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.card-header {
+    background: #fff;
+    border-bottom: 1px solid var(--st-border);
+    font-weight: 600;
+    padding: 0.9rem 1.25rem;
+}
+
+/* Naslov stranice */
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+    .page-header h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .page-header p {
+        color: var(--st-muted);
+        margin: 0.25rem 0 0;
+    }
+
+/* Tabele */
+.table {
+    margin-bottom: 0;
+}
+
+    .table > :not(caption) > * > * {
+        padding: 0.8rem 1rem;
+    }
+
+    .table thead th {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--st-muted);
+        font-weight: 600;
+        background: #fafafb;
+    }
+
+.table-danger > td {
+    --bs-table-bg: #fef2f2;
+}
+
 /* Zakasnele pozajmice su crvene */
 tr.overdue td {
-  color: #b91c1c;
-  font-weight: 600;
+    color: #b91c1c;
+    font-weight: 600;
+}
+
+/* Brojaci na kontrolnoj tabli */
+.stat-card .card-body {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.stat-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.stat-label {
+    color: var(--st-muted);
+    font-size: 0.85rem;
+}
+
+/* Prazno stanje */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--st-muted);
+}
+
+    .empty-state i {
+        font-size: 2.5rem;
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #cbd5e1;
+    }
+
+/* Stranice za prijavu i registraciju */
+.auth-card {
+    max-width: 440px;
+    margin: 2rem auto;
+}
+
+.auth-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--st-primary-soft);
+    color: var(--st-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Pocetna */
+.hero {
+    background: linear-gradient(135deg, var(--st-primary) 0%, #134e4a 100%);
+    color: #fff;
+    border-radius: var(--st-radius);
+    padding: 3rem 2rem;
+    margin-bottom: 2rem;
+}
+
+    .hero p {
+        color: rgba(255, 255, 255, 0.85);
+        max-width: 560px;
+    }
+
+    .hero .btn-light {
+        color: var(--st-primary);
+    }
+
+.feature {
+    display: flex;
+    gap: 0.75rem;
+}
+
+    .feature i {
+        color: var(--st-primary);
+        font-size: 1.4rem;
+    }
+
+/* Podnozje */
+.st-footer {
+    border-top: 1px solid var(--st-border);
+    color: var(--st-muted);
+    font-size: 0.85rem;
+    background: #fff;
 }
