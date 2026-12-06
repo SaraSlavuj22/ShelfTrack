@@ -12,13 +12,11 @@
         public DateTime? ReturnedOn { get; set; }
         public string Note { get; set; }
 
-        /// IsActive - pozajmica je aktivna dok knjiga nije vracena
         public bool IsActive()
         {
             return ReturnedOn == null;
         }
 
-        /// IsOverdue - aktivna pozajmica kojoj je rok prosao
         public bool IsOverdue()
         {
             if (!IsActive() || DueDate == null)

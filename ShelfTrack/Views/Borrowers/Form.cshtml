@@ -1,4 +1,3 @@
-﻿@using ShelfTrack.Models
 @model Borrower
 @{
     bool isEdit = Model.Id != 0;
@@ -6,40 +5,51 @@
 }
 
 <div class="row justify-content-center">
-    <div class="col-md-6">
-        <h1 class="h3 mb-3">@ViewData["Title"]</h1>
+    <div class="col-lg-6">
+        <div class="page-header">
+            <div>
+                <a class="small text-decoration-none" asp-action="Index"><i class="bi bi-arrow-left me-1"></i>Pozajmljivači</a>
+                <h1 class="mt-1">@ViewData["Title"]</h1>
+            </div>
+        </div>
 
         @if (ViewBag.Error != null)
         {
             <div class="alert alert-danger">@ViewBag.Error</div>
         }
 
-        <form asp-action="@(isEdit ? "Edit" : "Create")" asp-route-id="@(isEdit ? Model.Id.ToString() : null)" method="post">
-            <div class="row">
-                <div class="col-md-6 mb-3">
-                    <label for="FirstName" class="form-label">Ime *</label>
-                    <input id="FirstName" name="FirstName" value="@Model.FirstName" class="form-control" required />
-                </div>
-                <div class="col-md-6 mb-3">
-                    <label for="LastName" class="form-label">Prezime</label>
-                    <input id="LastName" name="LastName" value="@Model.LastName" class="form-control" />
-                </div>
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="@(isEdit ? "Edit" : "Create")" asp-route-id="@(isEdit ? Model.Id.ToString() : null)" method="post">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="FirstName" class="form-label">Ime *</label>
+                            <input id="FirstName" name="FirstName" value="@Model.FirstName" class="form-control" required />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="LastName" class="form-label">Prezime</label>
+                            <input id="LastName" name="LastName" value="@Model.LastName" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="Phone" class="form-label">Telefon</label>
+                        <input id="Phone" name="Phone" value="@Model.Phone" class="form-control" placeholder="+381 64 123 4567" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="Email" class="form-label">Email</label>
+                        <input id="Email" name="Email" value="@Model.Email" class="form-control" placeholder="ime@primer.rs" />
+                        <div class="form-text">Obavezno je bar jedno: telefon ili email.</div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="Note" class="form-label">Napomena</label>
+                        <textarea id="Note" name="Note" class="form-control" rows="2">@Model.Note</textarea>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Sačuvaj</button>
+                        <a class="btn btn-light border" asp-action="Index">Odustani</a>
+                    </div>
+                </form>
             </div>
-            <div class="mb-3">
-                <label for="Phone" class="form-label">Telefon</label>
-                <input id="Phone" name="Phone" value="@Model.Phone" class="form-control" placeholder="+381 64 123 4567" />
-            </div>
-            <div class="mb-3">
-                <label for="Email" class="form-label">Email</label>
-                <input id="Email" name="Email" value="@Model.Email" class="form-control" placeholder="ime@primer.rs" />
-                <div class="form-text">Obavezno je bar jedno: telefon ili email.</div>
-            </div>
-            <div class="mb-3">
-                <label for="Note" class="form-label">Napomena</label>
-                <textarea id="Note" name="Note" class="form-control" rows="2">@Model.Note</textarea>
-            </div>
-            <button type="submit" class="btn btn-primary">Sačuvaj</button>
-            <a class="btn btn-link" asp-action="Index">Nazad</a>
-        </form>
+        </div>
     </div>
 </div>

@@ -1,5 +1,61 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+@model List<Loan>
 @{
+    ViewData["Title"] = "Istorija pozajmica";
+    bool showBook = ViewBag.ShowBook;
 }
+
+<div class="page-header">
+    <div>
+        <a class="small text-decoration-none" asp-action="Index"><i class="bi bi-arrow-left me-1"></i>Kontrolna tabla</a>
+        <h1 class="mt-1">@ViewBag.Heading</h1>
+    </div>
+</div>
+
+<div class="card">
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state">
+            <i class="bi bi-clock-history"></i>
+            Nema pozajmica.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>@(showBook ? "Knjiga" : "Pozajmljivač")</th>
+                        <th>Pozajmljeno</th><th>Rok</th><th>Vraćeno</th><th>Napomena</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (Loan loan in Model)
+                    {
+                        string rowClass = loan.IsOverdue() ? "table-danger" : "";
+                        <tr class="@rowClass">
+                            <td class="fw-medium">@(showBook ? loan.BookCopy.Book.Title : loan.Borrower.FullName())</td>
+                            <td>@loan.LentOn.ToString("dd.MM.yyyy")</td>
+                            <td>@(loan.DueDate == null ? "–" : loan.DueDate.Value.ToString("dd.MM.yyyy"))</td>
+                            <td>
+                                @if (loan.ReturnedOn != null)
+                                {
+                                    <span class="badge bg-success-subtle text-success-emphasis">@loan.ReturnedOn.Value.ToString("dd.MM.yyyy")</span>
+                                }
+                                else if (loan.IsOverdue())
+                                {
+                                    <span class="badge text-bg-danger">kasni</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning-subtle text-warning-emphasis">kod pozajmljivača</span>
+                                }
+                            </td>
+                            <td class="text-muted">@loan.Note</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

@@ -2,14 +2,13 @@
     ViewData["Title"] = "Prijava";
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-5">
-        <h1 class="h3 mb-3">Prijava</h1>
-
-        @if (TempData["Message"] != null)
-        {
-            <div class="alert alert-success">@TempData["Message"]</div>
-        }
+<div class="card auth-card">
+    <div class="card-body p-4 p-md-5">
+        <div class="text-center">
+            <span class="auth-icon"><i class="bi bi-box-arrow-in-right"></i></span>
+            <h1 class="h4 fw-bold mb-1">Prijava</h1>
+            <p class="text-muted mb-4">Dobrodošli nazad u ShelfTrack.</p>
+        </div>
 
         @if (ViewBag.Error != null)
         {
@@ -19,18 +18,16 @@
         <form asp-controller="Auth" asp-action="Login" method="post">
             <div class="mb-3">
                 <label for="email" class="form-label">Email</label>
-                <input type="email" id="email" name="email" class="form-control" required />
+                <input type="email" id="email" name="email" class="form-control" placeholder="ime@primer.rs" required />
             </div>
-
-            <div class="mb-3">
+            <div class="mb-4">
                 <label for="password" class="form-label">Lozinka</label>
                 <input type="password" id="password" name="password" class="form-control" required />
             </div>
-
-            <button type="submit" class="btn btn-primary w-100">Prijavi se</button>
+            <button type="submit" class="btn btn-primary w-100 py-2">Prijavi se</button>
         </form>
 
-        <p class="mt-3 text-center">
+        <p class="mt-4 mb-0 text-center text-muted">
             Nemate nalog? <a asp-controller="Auth" asp-action="Register">Registrujte se</a>
         </p>
     </div>

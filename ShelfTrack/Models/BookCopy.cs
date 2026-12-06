@@ -1,5 +1,3 @@
-﻿using static ShelfTrack.Models.Enums;
-
 namespace ShelfTrack.Models
 {
     public class BookCopy

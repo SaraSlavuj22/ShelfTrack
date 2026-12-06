@@ -1,22 +1,17 @@
-﻿namespace ShelfTrack.Models
+namespace ShelfTrack.Models
 {
-    public class Enums
+    public enum CopyStatus
     {
-        /// CopyStatus - stanje primerka knjige u kolekciji
-        public enum CopyStatus
-        {
-            Available,
-            Lent,
-            Lost
-        }
+        Available,
+        Lent,
+        Lost
+    }
 
-        /// BookCondition - fizicko stanje primerka knjige
-        public enum BookCondition
-        {
-            New,
-            Good,
-            Worn,
-            Damaged
-        }
+    public enum BookCondition
+    {
+        New,
+        Good,
+        Worn,
+        Damaged
     }
 }

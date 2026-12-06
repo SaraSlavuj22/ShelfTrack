@@ -1,41 +1,59 @@
-﻿@using ShelfTrack.Models
 @model List<Borrower>
 @{
     ViewData["Title"] = "Pozajmljivači";
 }
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0">Pozajmljivači</h1>
-    <a class="btn btn-primary" asp-action="Create">+ Novi pozajmljivač</a>
+<div class="page-header">
+    <div>
+        <h1>Pozajmljivači</h1>
+        <p>Osobe kojima pozajmljujete knjige.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create"><i class="bi bi-person-plus me-1"></i>Novi pozajmljivač</a>
 </div>
 
-@if (Model.Count == 0)
-{
-    <p class="text-muted">Još nema pozajmljivača.</p>
-}
-else
-{
-    <table class="table table-striped align-middle">
-        <thead>
-            <tr><th>Ime i prezime</th><th>Telefon</th><th>Email</th><th>Napomena</th><th></th></tr>
-        </thead>
-        <tbody>
-            @foreach (Borrower b in Model)
-            {
-                <tr>
-                    <td>@b.FullName()</td>
-                    <td>@b.Phone</td>
-                    <td>@b.Email</td>
-                    <td>@b.Note</td>
-                    <td class="text-end">
-                        <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@b.Id">Izmeni</a>
-                        <form asp-action="Delete" asp-route-id="@b.Id" method="post" class="d-inline"
-                              onsubmit="return confirm('Obrisati @b.FullName()?');">
-                            <button type="submit" class="btn btn-sm btn-outline-danger">Obriši</button>
-                        </form>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-}
+<div class="card">
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state">
+            <i class="bi bi-people"></i>
+            Još nema pozajmljivača.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr><th>Ime i prezime</th><th>Kontakt</th><th>Napomena</th><th></th></tr>
+                </thead>
+                <tbody>
+                    @foreach (Borrower b in Model)
+                    {
+                        <tr>
+                            <td class="fw-medium">@b.FullName()</td>
+                            <td>
+                                @if (b.Phone != null)
+                                {
+                                    <div><i class="bi bi-telephone text-muted me-1"></i>@b.Phone</div>
+                                }
+                                @if (b.Email != null)
+                                {
+                                    <div><i class="bi bi-envelope text-muted me-1"></i>@b.Email</div>
+                                }
+                            </td>
+                            <td class="text-muted">@b.Note</td>
+                            <td class="text-end text-nowrap">
+                                <a class="btn btn-sm btn-light border" asp-controller="Dashboard" asp-action="BorrowerHistory" asp-route-id="@b.Id" title="Istorija"><i class="bi bi-clock-history"></i></a>
+                                <a class="btn btn-sm btn-light border" asp-action="Edit" asp-route-id="@b.Id" title="Izmeni"><i class="bi bi-pencil"></i></a>
+                                <form asp-action="Delete" asp-route-id="@b.Id" method="post" class="d-inline"
+                                      onsubmit="return confirm('Obrisati @b.FullName()?');">
+                                    <button type="submit" class="btn btn-sm btn-light border text-danger" title="Obriši"><i class="bi bi-trash"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

@@ -1,4 +1,3 @@
-/* ShelfTrack - jednostavna, cista tema preko Bootstrap 5.3 */
 
 :root {
     --st-primary: #0f766e;
@@ -33,7 +32,6 @@ main {
     flex: 1;
 }
 
-/* Dugmad u boji teme */
 .btn-primary {
     --bs-btn-bg: var(--st-primary);
     --bs-btn-border-color: var(--st-primary);
@@ -75,7 +73,6 @@ main {
     font-size: 0.9rem;
 }
 
-/* Navigacija */
 .st-navbar {
     background: #fff;
     border-bottom: 1px solid var(--st-border);
@@ -117,7 +114,6 @@ main {
         background: var(--st-primary-soft);
     }
 
-/* Kartice */
 .card {
     --bs-card-bg: #fff;
     border: 1px solid var(--st-border);
@@ -132,7 +128,6 @@ main {
     padding: 0.9rem 1.25rem;
 }
 
-/* Naslov stranice */
 .page-header {
     display: flex;
     flex-wrap: wrap;
@@ -153,7 +148,6 @@ main {
         margin: 0.25rem 0 0;
     }
 
-/* Tabele */
 .table {
     margin-bottom: 0;
 }
@@ -175,13 +169,11 @@ main {
     --bs-table-bg: #fef2f2;
 }
 
-/* Zakasnele pozajmice su crvene */
 tr.overdue td {
     color: #b91c1c;
     font-weight: 600;
 }
 
-/* Brojaci na kontrolnoj tabli */
 .stat-card .card-body {
     display: flex;
     align-items: center;
@@ -210,7 +202,6 @@ tr.overdue td {
     font-size: 0.85rem;
 }
 
-/* Prazno stanje */
 .empty-state {
     text-align: center;
     padding: 3rem 1rem;
@@ -224,7 +215,6 @@ tr.overdue td {
         color: #cbd5e1;
     }
 
-/* Stranice za prijavu i registraciju */
 .auth-card {
     max-width: 440px;
     margin: 2rem auto;
@@ -243,7 +233,6 @@ tr.overdue td {
     margin-bottom: 1rem;
 }
 
-/* Pocetna */
 .hero {
     background: linear-gradient(135deg, var(--st-primary) 0%, #134e4a 100%);
     color: #fff;
@@ -271,7 +260,6 @@ tr.overdue td {
         font-size: 1.4rem;
     }
 
-/* Podnozje */
 .st-footer {
     border-top: 1px solid var(--st-border);
     color: var(--st-muted);

@@ -1,0 +1,51 @@
+@model Book
+@{
+    bool isEdit = Model.Id != 0;
+    ViewData["Title"] = isEdit ? "Izmena knjige" : "Nova knjiga";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="page-header">
+            <div>
+                <a class="small text-decoration-none" asp-action="Index"><i class="bi bi-arrow-left me-1"></i>Administracija</a>
+                <h1 class="mt-1">@ViewData["Title"]</h1>
+            </div>
+        </div>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">@ViewBag.Error</div>
+        }
+
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="SaveBook" method="post">
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Naslov *</label>
+                        <input id="title" name="title" value="@Model.Title" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="author" class="form-label">Autor *</label>
+                        <input id="author" name="author" value="@Model.Author" class="form-control" required />
+                    </div>
+                    <div class="row">
+                        <div class="col-md-8 mb-4">
+                            <label for="isbn13" class="form-label">ISBN-13</label>
+                            <input id="isbn13" name="isbn13" value="@Model.Isbn13" class="form-control" placeholder="978-86-..." />
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <label for="publishedYear" class="form-label">Godina</label>
+                            <input type="number" id="publishedYear" name="publishedYear" value="@Model.PublishedYear" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Sačuvaj</button>
+                        <a class="btn btn-light border" asp-action="Index">Odustani</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
