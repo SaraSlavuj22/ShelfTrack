@@ -1,53 +1,42 @@
-﻿using System.Security.Claims;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ShelfTrack.Data;
 using ShelfTrack.Models;
-using ShelfTrack.Services;
 
 namespace ShelfTrack.Controllers
 {
-    /// BorrowersController - lista, dodavanje, izmena i brisanje pozajmljivaca
     [Authorize]
     public class BorrowersController : Controller
     {
-        private readonly AppDbContext db;
+        private AppDbContext db;
 
         public BorrowersController(AppDbContext db)
         {
             this.db = db;
         }
 
-        /// CurrentUserId - id prijavljenog korisnika iz kolacica
         private int CurrentUserId()
         {
             return int.Parse(User.FindFirst(ClaimTypes.NameIdentifier).Value);
         }
 
-        /// Index - prikazuje pozajmljivace prijavljenog korisnika
         public IActionResult Index()
         {
             int userId = CurrentUserId();
-            List<Borrower> borrowers = db.Borrowers
-                .Where(b => b.UserId == userId)
-                .OrderBy(b => b.FirstName)
-                .ThenBy(b => b.LastName)
-                .ToList();
+            List<Borrower> borrowers = db.Borrowers.Where(b => b.UserId == userId).OrderBy(b => b.FirstName).ToList();
             return View(borrowers);
         }
 
-        /// Create - prikazuje praznu formu
-        [HttpGet]
         public IActionResult Create()
         {
             return View("Form", new Borrower());
         }
 
-        /// Create - cuva novog pozajmljivaca
         [HttpPost]
         public IActionResult Create(Borrower form)
         {
-            string error = BorrowerRules.Validate(form.FirstName, form.Phone, form.Email);
+            string error = Validate(form);
             if (error != null)
             {
                 ViewBag.Error = error;
@@ -57,7 +46,6 @@ namespace ShelfTrack.Controllers
             Borrower borrower = new Borrower();
             borrower.UserId = CurrentUserId();
             CopyFields(form, borrower);
-
             db.Borrowers.Add(borrower);
             db.SaveChanges();
 
@@ -65,8 +53,6 @@ namespace ShelfTrack.Controllers
             return RedirectToAction("Index");
         }
 
-        /// Edit - prikazuje formu sa postojecim podacima
-        [HttpGet]
         public IActionResult Edit(int id)
         {
             Borrower borrower = FindOwn(id);
@@ -77,7 +63,6 @@ namespace ShelfTrack.Controllers
             return View("Form", borrower);
         }
 
-        /// Edit - cuva izmene
         [HttpPost]
         public IActionResult Edit(int id, Borrower form)
         {
@@ -87,7 +72,7 @@ namespace ShelfTrack.Controllers
                 return NotFound();
             }
 
-            string error = BorrowerRules.Validate(form.FirstName, form.Phone, form.Email);
+            string error = Validate(form);
             if (error != null)
             {
                 ViewBag.Error = error;
@@ -102,7 +87,6 @@ namespace ShelfTrack.Controllers
             return RedirectToAction("Index");
         }
 
-        /// Delete - brise pozajmljivaca ako nema aktivnu pozajmicu
         [HttpPost]
         public IActionResult Delete(int id)
         {
@@ -112,8 +96,7 @@ namespace ShelfTrack.Controllers
                 return NotFound();
             }
 
-            bool hasActiveLoan = db.Loans.Any(l => l.BorrowerId == id && l.ReturnedOn == null);
-            if (hasActiveLoan)
+            if (db.Loans.Any(l => l.BorrowerId == id && l.ReturnedOn == null))
             {
                 TempData["Error"] = borrower.FullName() + " ima aktivnu pozajmicu i ne moze da se obrise.";
                 return RedirectToAction("Index");
@@ -126,21 +109,89 @@ namespace ShelfTrack.Controllers
             return RedirectToAction("Index");
         }
 
-        /// FindOwn - pronalazi pozajmljivaca samo ako pripada prijavljenom korisniku
+        private string Validate(Borrower form)
+        {
+            bool hasPhone = !string.IsNullOrWhiteSpace(form.Phone);
+            bool hasEmail = !string.IsNullOrWhiteSpace(form.Email);
+
+            if (string.IsNullOrWhiteSpace(form.FirstName))
+            {
+                return "Ime je obavezno.";
+            }
+            if (!hasPhone && !hasEmail)
+            {
+                return "Unesite bar telefon ili email.";
+            }
+            if (hasPhone && !IsValidPhone(form.Phone))
+            {
+                return "Telefon nije u ispravnom formatu.";
+            }
+            if (hasEmail && !IsValidEmail(form.Email))
+            {
+                return "Email nije u ispravnom formatu.";
+            }
+            return null;
+        }
+
+        private bool IsValidPhone(string phone)
+        {
+            int digits = 0;
+            foreach (char c in phone.Trim())
+            {
+                if (char.IsDigit(c))
+                {
+                    digits++;
+                }
+                else if (c != ' ' && c != '+' && c != '-' && c != '/')
+                {
+                    return false;
+                }
+            }
+            return digits >= 6;
+        }
+
+        private bool IsValidEmail(string email)
+        {
+            email = email.Trim();
+            int at = email.IndexOf('@');
+            int dot = email.LastIndexOf('.');
+            if (at <= 0 || at != email.LastIndexOf('@') || email.Contains(" "))
+            {
+                return false;
+            }
+            return dot > at + 1 && dot < email.Length - 1;
+        }
+
         private Borrower FindOwn(int id)
         {
             int userId = CurrentUserId();
             return db.Borrowers.FirstOrDefault(b => b.Id == id && b.UserId == userId);
         }
 
-        /// CopyFields - prepisuje podatke iz forme; prazna polja postaju null
         private void CopyFields(Borrower from, Borrower to)
         {
             to.FirstName = from.FirstName.Trim();
-            to.LastName = from.LastName == null ? "" : from.LastName.Trim();
-            to.Phone = string.IsNullOrWhiteSpace(from.Phone) ? null : from.Phone.Trim();
-            to.Email = string.IsNullOrWhiteSpace(from.Email) ? null : from.Email.Trim().ToLower();
-            to.Note = string.IsNullOrWhiteSpace(from.Note) ? null : from.Note.Trim();
+            to.LastName = "";
+            to.Phone = null;
+            to.Email = null;
+            to.Note = null;
+
+            if (!string.IsNullOrWhiteSpace(from.LastName))
+            {
+                to.LastName = from.LastName.Trim();
+            }
+            if (!string.IsNullOrWhiteSpace(from.Phone))
+            {
+                to.Phone = from.Phone.Trim();
+            }
+            if (!string.IsNullOrWhiteSpace(from.Email))
+            {
+                to.Email = from.Email.Trim().ToLower();
+            }
+            if (!string.IsNullOrWhiteSpace(from.Note))
+            {
+                to.Note = from.Note.Trim();
+            }
         }
     }
 }

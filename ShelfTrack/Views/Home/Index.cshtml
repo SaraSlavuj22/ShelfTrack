@@ -1,26 +1,49 @@
-@using ShelfTrack.Models
-@model List<Book>
-@{
+﻿@{
     ViewData["Title"] = "Početna";
 }
 
-<h1>ShelfTrack</h1>
-<p class="lead">Evidencija kućne biblioteke i pozajmica.</p>
+<section class="hero">
+    <h1 class="fw-bold mb-2">Vaša kućna biblioteka, uvek pod kontrolom</h1>
+    <p class="lead mb-4">Vodite evidenciju o svojim knjigama, kome ste ih pozajmili i kada treba da ih vrate.</p>
+    @if (User.Identity.IsAuthenticated)
+    {
+        <a class="btn btn-light btn-lg" asp-controller="Dashboard" asp-action="Index">
+            <i class="bi bi-speedometer2 me-1"></i> Kontrolna tabla
+        </a>
+    }
+    else
+    {
+        <a class="btn btn-light btn-lg me-2" asp-controller="Auth" asp-action="Register">Napravi nalog</a>
+        <a class="btn btn-outline-light btn-lg" asp-controller="Auth" asp-action="Login">Prijava</a>
+    }
+</section>
 
-<h2 class="h4 mt-4">Sve knjige (@Model.Count)</h2>
-<table class="table table-striped">
-    <thead>
-        <tr><th>Naslov</th><th>Autor</th><th>ISBN</th><th>Godina</th></tr>
-    </thead>
-    <tbody>
-        @foreach (Book book in Model)
-        {
-            <tr>
-                <td>@book.Title</td>
-                <td>@book.Author</td>
-                <td>@book.Isbn13</td>
-                <td>@book.PublishedYear</td>
-            </tr>
-        }
-    </tbody>
-</table>
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="feature">
+            <i class="bi bi-collection"></i>
+            <div>
+                <div class="fw-semibold">Kolekcija</div>
+                <div class="text-muted small">Lokacija, stanje i pročitanost svake knjige.</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature">
+            <i class="bi bi-arrow-left-right"></i>
+            <div>
+                <div class="fw-semibold">Pozajmice</div>
+                <div class="text-muted small">Kod koga je knjiga i do kada treba da je vrati.</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature">
+            <i class="bi bi-bell"></i>
+            <div>
+                <div class="fw-semibold">Podsetnici</div>
+                <div class="text-muted small">Zakasnele pozajmice su odmah vidljive.</div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,14 +1,16 @@
-﻿@using ShelfTrack.Models
-@using ShelfTrack.Services
-@using static ShelfTrack.Models.Enums
 @{
     ViewData["Title"] = "Dodavanje knjige";
     List<Book> books = ViewBag.Books;
 }
 
 <div class="row justify-content-center">
-    <div class="col-md-7">
-        <h1 class="h3 mb-3">Dodavanje knjige</h1>
+    <div class="col-lg-8">
+        <div class="page-header">
+            <div>
+                <a class="small text-decoration-none" asp-action="Index"><i class="bi bi-arrow-left me-1"></i>Moja kolekcija</a>
+                <h1 class="mt-1">Dodavanje knjige</h1>
+            </div>
+        </div>
 
         @if (ViewBag.Error != null)
         {
@@ -16,60 +18,65 @@
         }
 
         <form asp-action="Add" method="post">
-            <h2 class="h6">1. Izaberite knjigu iz kataloga</h2>
-            <div class="mb-3">
-                <select name="bookId" class="form-select">
-                    <option value="">-- ručni unos (popunite polja ispod) --</option>
-                    @foreach (Book b in books)
-                    {
-                        <option value="@b.Id">@b.Title – @b.Author</option>
-                    }
-                </select>
-            </div>
-
-            <h2 class="h6">... ili je unesite ručno</h2>
-            <div class="row">
-                <div class="col-md-6 mb-3">
-                    <label for="title" class="form-label">Naslov</label>
-                    <input id="title" name="title" class="form-control" />
-                </div>
-                <div class="col-md-6 mb-3">
-                    <label for="author" class="form-label">Autor</label>
-                    <input id="author" name="author" class="form-control" />
-                </div>
-            </div>
-            <div class="mb-3">
-                <label for="isbn" class="form-label">ISBN (opciono)</label>
-                <input id="isbn" name="isbn" class="form-control" placeholder="978-86-..." />
-            </div>
-
-            <h2 class="h6 mt-2">2. Podaci o vašem primerku</h2>
-            <div class="row">
-                <div class="col-md-6 mb-3">
-                    <label for="location" class="form-label">Lokacija</label>
-                    <input id="location" name="location" class="form-control" placeholder="Dnevna soba, polica 1" />
-                </div>
-                <div class="col-md-6 mb-3">
-                    <label for="condition" class="form-label">Stanje</label>
-                    <select id="condition" name="condition" class="form-select">
-                        @foreach (BookCondition c in Enum.GetValues(typeof(BookCondition)))
+            <div class="card mb-3">
+                <div class="card-header">1. Knjiga</div>
+                <div class="card-body">
+                    <label class="form-label">Iz kataloga</label>
+                    <select name="bookId" class="form-select mb-3">
+                        <option value="">-- ručni unos (popunite polja ispod) --</option>
+                        @foreach (Book b in books)
                         {
-                            <option value="@c" selected="@(c == BookCondition.Good)">@Labels.Condition(c)</option>
+                            <option value="@b.Id">@b.Title – @b.Author</option>
                         }
                     </select>
+
+                    <div class="text-muted small mb-2">... ili je unesite ručno</div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="title" class="form-label">Naslov</label>
+                            <input id="title" name="title" class="form-control" />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="author" class="form-label">Autor</label>
+                            <input id="author" name="author" class="form-control" />
+                        </div>
+                    </div>
+                    <label for="isbn" class="form-label">ISBN (opciono)</label>
+                    <input id="isbn" name="isbn" class="form-control" placeholder="978-86-..." />
                 </div>
             </div>
-            <div class="form-check mb-3">
-                <input type="checkbox" id="isRead" name="isRead" value="true" class="form-check-input" />
-                <label for="isRead" class="form-check-label">Pročitana</label>
-            </div>
-            <div class="mb-3">
-                <label for="notes" class="form-label">Napomena</label>
-                <textarea id="notes" name="notes" class="form-control" rows="2"></textarea>
+
+            <div class="card mb-3">
+                <div class="card-header">2. Vaš primerak</div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="location" class="form-label">Lokacija</label>
+                            <input id="location" name="location" class="form-control" placeholder="Dnevna soba, polica 1" />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="condition" class="form-label">Stanje</label>
+                            <select id="condition" name="condition" class="form-select">
+                                @foreach (BookCondition c in Enum.GetValues(typeof(BookCondition)))
+                                {
+                                    <option value="@c" selected="@(c == BookCondition.Good)">@Helpers.Condition(c)</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input type="checkbox" id="isRead" name="isRead" value="true" class="form-check-input" />
+                        <label for="isRead" class="form-check-label">Pročitana</label>
+                    </div>
+                    <label for="notes" class="form-label">Napomena</label>
+                    <textarea id="notes" name="notes" class="form-control" rows="2"></textarea>
+                </div>
             </div>
 
-            <button type="submit" class="btn btn-primary">Dodaj</button>
-            <a class="btn btn-link" asp-action="Index">Nazad</a>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Dodaj u kolekciju</button>
+                <a class="btn btn-light border" asp-action="Index">Odustani</a>
+            </div>
         </form>
     </div>
 </div>

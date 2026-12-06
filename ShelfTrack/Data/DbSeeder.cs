@@ -1,130 +1,140 @@
-﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity;
 using ShelfTrack.Models;
-using static ShelfTrack.Models.Enums;
 
-namespace ShelfTrack.Data;
-
-/// DbSeeder - puni praznu bazu demo podacima (admin, test korisnik, knjige, pozajmljivaci, pozajmice)
-public static class DbSeeder
+namespace ShelfTrack.Data
 {
-    /// Seed - izvrsava se samo kada tabela Users nema nijedan red
-    public static void Seed(AppDbContext db, IPasswordHasher<User> hasher)
+    public static class DbSeeder
     {
-        if (db.Users.Any())
+        public static void Seed(AppDbContext db)
         {
-            return;
-        }
-
-        User admin = new User();
-        admin.Username = "admin";
-        admin.Email = "admin@shelftrack.rs";
-        admin.Role = "Admin";
-        admin.PasswordHash = hasher.HashPassword(admin, "Admin123!");
-
-        User test = new User();
-        test.Username = "test";
-        test.Email = "test@shelftrack.rs";
-        test.PasswordHash = hasher.HashPassword(test, "Test123!");
-
-        db.Users.Add(admin);
-        db.Users.Add(test);
-
-        List<Book> books = new List<Book>();
-        books.Add(NewBook("1984", "George Orwell", "9780451524935", 1949));
-        books.Add(NewBook("Animal Farm", "George Orwell", "9780451526342", 1945));
-        books.Add(NewBook("To Kill a Mockingbird", "Harper Lee", "9780061120084", 1960));
-        books.Add(NewBook("The Great Gatsby", "F. Scott Fitzgerald", "9780743273565", 1925));
-        books.Add(NewBook("Pride and Prejudice", "Jane Austen", "9780141439518", 1813));
-        books.Add(NewBook("The Hobbit", "J.R.R. Tolkien", "9780547928227", 1937));
-        books.Add(NewBook("The Catcher in the Rye", "J.D. Salinger", "9780316769488", 1951));
-        books.Add(NewBook("Brave New World", "Aldous Huxley", "9780060850524", 1932));
-        books.Add(NewBook("Fahrenheit 451", "Ray Bradbury", "9781451673319", 1953));
-        books.Add(NewBook("The Alchemist", "Paulo Coelho", "9780062315007", 1988));
-        books.Add(NewBook("Sapiens", "Yuval Noah Harari", "9780062316097", 2011));
-        books.Add(NewBook("Dune", "Frank Herbert", "9780441172719", 1965));
-        books.Add(NewBook("The Little Prince", "Antoine de Saint-Exupéry", "9780156012195", 1943));
-        books.Add(NewBook("Crime and Punishment", "Fyodor Dostoevsky", "9780143058144", 1866));
-        books.Add(NewBook("The Bridge on the Drina", "Ivo Andrić", "9780226020457", 1945));
-        foreach (Book book in books)
-        {
-            db.Books.Add(book);
-        }
-        db.SaveChanges();
-
-        List<BookCopy> items = new List<BookCopy>();
-        for (int i = 0; i < 8; i++)
-        {
-            BookCopy item = new BookCopy();
-            item.UserId = test.Id;
-            item.BookId = books[i].Id;
-            item.IsRead = i % 2 == 0;
-            item.AddedAt = DateTime.UtcNow.AddDays(-60 + i);
-            if (i < 4)
+            if (db.Users.Any())
             {
-                item.Location = "Dnevna soba, polica 1";
+                return;
             }
-            else
+
+            PasswordHasher<User> hasher = new PasswordHasher<User>();
+
+            User janko = new User();
+            janko.Username = "janko";
+            janko.Email = "jankojovicicwork@gmail.com";
+            janko.Role = "Admin";
+            janko.PasswordHash = hasher.HashPassword(janko, "Janko123!");
+            db.Users.Add(janko);
+
+            List<Book> books = new List<Book>();
+            books.Add(NewBook("Tao Te Ching", "Lao Tzu"));
+            books.Add(NewBook("Dracula", "Bram Stoker"));
+            books.Add(NewBook("Crime and Punishment", "Fyodor Dostoevsky"));
+            books.Add(NewBook("The Alchemist", "Paulo Coelho"));
+            books.Add(NewBook("The Eye of the World (The Wheel of Time, #1)", "Robert Jordan"));
+            books.Add(NewBook("The Great Hunt (The Wheel of Time, #2)", "Robert Jordan"));
+            books.Add(NewBook("The Dragon Reborn (The Wheel of Time, #3)", "Robert Jordan"));
+            books.Add(NewBook("Ender's Game (Ender's Saga, #1)", "Orson Scott Card"));
+            books.Add(NewBook("Hyperion (Hyperion Cantos, #1)", "Dan Simmons"));
+            books.Add(NewBook("The Fall of Hyperion (Hyperion Cantos, #2)", "Dan Simmons"));
+            books.Add(NewBook("Opening the Door of Your Heart", "Ajahn Brahm"));
+            books.Add(NewBook("The Mist", "Stephen King"));
+            books.Add(NewBook("'Salem's Lot", "Stephen King"));
+            books.Add(NewBook("The Shining", "Stephen King"));
+            books.Add(NewBook("Misery", "Stephen King"));
+            books.Add(NewBook("The Stand", "Stephen King"));
+            books.Add(NewBook("Leave the World Behind", "Rumaan Alam"));
+            books.Add(NewBook("Quo Vadis", "Henryk Sienkiewicz"));
+            books.Add(NewBook("Upgrade", "Blake Crouch"));
+            books.Add(NewBook("Pines (Wayward Pines, #1)", "Blake Crouch"));
+            books.Add(NewBook("Mort (Discworld, #4)", "Terry Pratchett"));
+            books.Add(NewBook("Leviathan Wakes (The Expanse, #1)", "James S.A. Corey"));
+            books.Add(NewBook("Storm Front (The Dresden Files, #1)", "Jim Butcher"));
+            books.Add(NewBook("Fool Moon (The Dresden Files, #2)", "Jim Butcher"));
+            books.Add(NewBook("Grave Peril (The Dresden Files, #3)", "Jim Butcher"));
+            books.Add(NewBook("Summer Knight (The Dresden Files, #4)", "Jim Butcher"));
+            books.Add(NewBook("The Way of Kings (The Stormlight Archive, #1)", "Brandon Sanderson"));
+            books.Add(NewBook("Words of Radiance (The Stormlight Archive, #2)", "Brandon Sanderson"));
+            books.Add(NewBook("The Lord of the Rings", "J.R.R. Tolkien"));
+            books.Add(NewBook("The Hitchhiker's Guide to the Galaxy", "Douglas Adams"));
+            books.Add(NewBook("The Ultimate Hitchhiker's Guide to the Galaxy", "Douglas Adams"));
+            books.Add(NewBook("Legend (The Drenai Saga, #1)", "David Gemmell"));
+            books.Add(NewBook("Witch's Reign (Desert Cursed, #1)", "Shannon Mayer"));
+            books.Add(NewBook("Dragon's Ground (Desert Cursed, #2)", "Shannon Mayer"));
+            books.Add(NewBook("Jinn's Dominion (Desert Cursed, #3)", "Shannon Mayer"));
+            books.Add(NewBook("Dune", "Frank Herbert"));
+            books.Add(NewBook("Siddhartha", "Hermann Hesse"));
+            books.Add(NewBook("The Ocean at the End of the Lane", "Neil Gaiman"));
+            books.Add(NewBook("The Old Man and the Sea", "Ernest Hemingway"));
+            books.Add(NewBook("The Fault in Our Stars", "John Green"));
+            db.Books.AddRange(books);
+            db.SaveChanges();
+
+            List<BookCopy> copies = new List<BookCopy>();
+            for (int i = 0; i < books.Count; i++)
             {
-                item.Location = "Spavaća soba, polica 2";
+                BookCopy copy = new BookCopy();
+                copy.UserId = janko.Id;
+                copy.BookId = books[i].Id;
+                copy.IsRead = true;
+                if (i < 20)
+                {
+                    copy.Location = "Dnevna soba, polica 1";
+                }
+                else
+                {
+                    copy.Location = "Radna soba, polica 2";
+                }
+                copies.Add(copy);
             }
-            items.Add(item);
-            db.BookCopies.Add(item);
+            db.BookCopies.AddRange(copies);
+
+            Borrower marko = new Borrower();
+            marko.UserId = janko.Id;
+            marko.FirstName = "Marko";
+            marko.LastName = "Marković";
+            marko.Phone = "0641234567";
+            marko.Email = "marko@example.com";
+            marko.Note = "Kolega sa posla";
+            db.Borrowers.Add(marko);
+
+            Borrower jelena = new Borrower();
+            jelena.UserId = janko.Id;
+            jelena.FirstName = "Jelena";
+            jelena.LastName = "Jovanović";
+            jelena.Email = "jelena@example.com";
+            db.Borrowers.Add(jelena);
+            db.SaveChanges();
+
+            Loan active = new Loan();
+            active.BookCopyId = copies[26].Id;
+            active.BorrowerId = marko.Id;
+            active.LentOn = DateTime.Today.AddDays(-10);
+            active.DueDate = DateTime.Today.AddDays(20);
+            copies[26].Status = CopyStatus.Lent;
+            db.Loans.Add(active);
+
+            Loan overdue = new Loan();
+            overdue.BookCopyId = copies[1].Id;
+            overdue.BorrowerId = jelena.Id;
+            overdue.LentOn = DateTime.Today.AddDays(-45);
+            overdue.DueDate = DateTime.Today.AddDays(-15);
+            overdue.Note = "Obećala da vraća posle ispita";
+            copies[1].Status = CopyStatus.Lent;
+            db.Loans.Add(overdue);
+
+            Loan returned = new Loan();
+            returned.BookCopyId = copies[13].Id;
+            returned.BorrowerId = marko.Id;
+            returned.LentOn = DateTime.Today.AddDays(-90);
+            returned.DueDate = DateTime.Today.AddDays(-60);
+            returned.ReturnedOn = DateTime.Today.AddDays(-62);
+            db.Loans.Add(returned);
+
+            db.SaveChanges();
         }
 
-        Borrower marko = new Borrower();
-        marko.UserId = test.Id;
-        marko.FirstName = "Marko";
-        marko.LastName = "Marković";
-        marko.Phone = "0641234567";
-        marko.Email = "marko@example.com";
-        marko.Note = "Kolega sa posla";
-
-        Borrower jelena = new Borrower();
-        jelena.UserId = test.Id;
-        jelena.FirstName = "Jelena";
-        jelena.LastName = "Jovanović";
-        jelena.Email = "jelena@example.com";
-
-        db.Borrowers.Add(marko);
-        db.Borrowers.Add(jelena);
-        db.SaveChanges();
-
-        Loan activeLoan = new Loan();
-        activeLoan.BookCopyId = items[0].Id;
-        activeLoan.BorrowerId = marko.Id;
-        activeLoan.LentOn = DateTime.Today.AddDays(-10);
-        activeLoan.DueDate = DateTime.Today.AddDays(20);
-        items[0].Status = CopyStatus.Lent;
-
-        Loan overdueLoan = new Loan();
-        overdueLoan.BookCopyId = items[1].Id;
-        overdueLoan.BorrowerId = jelena.Id;
-        overdueLoan.LentOn = DateTime.Today.AddDays(-45);
-        overdueLoan.DueDate = DateTime.Today.AddDays(-15);
-        overdueLoan.Note = "Obećala da vraća posle ispita";
-        items[1].Status = CopyStatus.Lent;
-
-        Loan returnedLoan = new Loan();
-        returnedLoan.BookCopyId = items[2].Id;
-        returnedLoan.BorrowerId = marko.Id;
-        returnedLoan.LentOn = DateTime.Today.AddDays(-90);
-        returnedLoan.DueDate = DateTime.Today.AddDays(-60);
-        returnedLoan.ReturnedOn = DateTime.Today.AddDays(-62);
-
-        db.Loans.Add(activeLoan);
-        db.Loans.Add(overdueLoan);
-        db.Loans.Add(returnedLoan);
-        db.SaveChanges();
-    }
-
-    /// NewBook - pravi knjigu za katalog
-    private static Book NewBook(string title, string author, string isbn, int year)
-    {
-        Book book = new Book();
-        book.Title = title;
-        book.Author = author;
-        book.Isbn13 = isbn;
-        book.PublishedYear = year;
-        return book;
+        private static Book NewBook(string title, string author)
+        {
+            Book book = new Book();
+            book.Title = title;
+            book.Author = author;
+            return book;
+        }
     }
 }

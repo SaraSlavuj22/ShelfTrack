@@ -2,9 +2,13 @@
     ViewData["Title"] = "Registracija";
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-5">
-        <h1 class="h3 mb-3">Registracija</h1>
+<div class="card auth-card">
+    <div class="card-body p-4 p-md-5">
+        <div class="text-center">
+            <span class="auth-icon"><i class="bi bi-person-plus"></i></span>
+            <h1 class="h4 fw-bold mb-1">Registracija</h1>
+            <p class="text-muted mb-4">Napravite nalog za svoju biblioteku.</p>
+        </div>
 
         @if (ViewBag.Error != null)
         {
@@ -16,26 +20,23 @@
                 <label for="username" class="form-label">Korisničko ime</label>
                 <input type="text" id="username" name="username" class="form-control" required />
             </div>
-
             <div class="mb-3">
                 <label for="email" class="form-label">Email</label>
-                <input type="email" id="email" name="email" class="form-control" required />
+                <input type="email" id="email" name="email" class="form-control" placeholder="ime@primer.rs" required />
             </div>
-
             <div class="mb-3">
                 <label for="password" class="form-label">Lozinka</label>
                 <input type="password" id="password" name="password" class="form-control" required />
+                <div class="form-text">Najmanje 8 karaktera i bar jedna cifra.</div>
             </div>
-
-            <div class="mb-3">
+            <div class="mb-4">
                 <label for="confirmPassword" class="form-label">Potvrda lozinke</label>
                 <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" required />
             </div>
-
-            <button type="submit" class="btn btn-primary w-100">Registruj se</button>
+            <button type="submit" class="btn btn-primary w-100 py-2">Registruj se</button>
         </form>
 
-        <p class="mt-3 text-center">
+        <p class="mt-4 mb-0 text-center text-muted">
             Već imate nalog? <a asp-controller="Auth" asp-action="Login">Prijavite se</a>
         </p>
     </div>

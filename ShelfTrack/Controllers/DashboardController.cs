@@ -1,42 +1,38 @@
-﻿using System.Security.Claims;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ShelfTrack.Data;
 using ShelfTrack.Models;
-using static ShelfTrack.Models.Enums;
 
 namespace ShelfTrack.Controllers
 {
-    /// DashboardController - kontrolna tabla i istorija pozajmica
     [Authorize]
     public class DashboardController : Controller
     {
-        private readonly AppDbContext db;
+        private AppDbContext db;
 
         public DashboardController(AppDbContext db)
         {
             this.db = db;
         }
 
-        /// CurrentUserId - id prijavljenog korisnika iz kolacica
         private int CurrentUserId()
         {
             return int.Parse(User.FindFirst(ClaimTypes.NameIdentifier).Value);
         }
 
-        /// UserLoans - sve pozajmice prijavljenog korisnika sa knjigom i pozajmljivacem
-        private List<Loan> UserLoans()
+        private List<Loan> GetLoans()
         {
             int userId = CurrentUserId();
             return db.Loans
                 .Include(l => l.BookCopy).ThenInclude(c => c.Book)
                 .Include(l => l.Borrower)
                 .Where(l => l.BookCopy.UserId == userId)
+                .OrderBy(l => l.DueDate)
                 .ToList();
         }
 
-        /// Index - brojaci, najcesci pozajmljivac i aktivne pozajmice (zakasnele prve)
         public IActionResult Index()
         {
             int userId = CurrentUserId();
@@ -56,63 +52,51 @@ namespace ShelfTrack.Controllers
                 }
             }
 
-            List<Loan> loans = UserLoans();
-            Dictionary<int, int> loansPerBorrower = new Dictionary<int, int>();
-            List<Loan> overdue = new List<Loan>();
-            List<Loan> onTime = new List<Loan>();
-
+            List<Loan> loans = GetLoans();
             foreach (Loan loan in loans)
             {
-                if (loansPerBorrower.ContainsKey(loan.BorrowerId))
-                {
-                    loansPerBorrower[loan.BorrowerId]++;
-                }
-                else
-                {
-                    loansPerBorrower[loan.BorrowerId] = 1;
-                }
-
                 if (loan.IsOverdue())
                 {
-                    overdue.Add(loan);
+                    model.ActiveLoans.Add(loan);
+                    model.Overdue++;
                 }
-                else if (loan.IsActive())
+            }
+            foreach (Loan loan in loans)
+            {
+                if (loan.IsActive() && !loan.IsOverdue() && loan.DueDate != null)
                 {
-                    onTime.Add(loan);
+                    model.ActiveLoans.Add(loan);
+                }
+            }
+            foreach (Loan loan in loans)
+            {
+                if (loan.IsActive() && loan.DueDate == null)
+                {
+                    model.ActiveLoans.Add(loan);
                 }
             }
 
-            model.Overdue = overdue.Count;
-            model.ActiveLoans.AddRange(overdue.OrderBy(l => l.DueDate));
-            model.ActiveLoans.AddRange(onTime.OrderBy(l => l.DueDate == null).ThenBy(l => l.DueDate));
-
-            int topId = 0;
-            int topCount = 0;
-            foreach (KeyValuePair<int, int> pair in loansPerBorrower)
+            List<Borrower> borrowers = db.Borrowers.Where(b => b.UserId == userId).ToList();
+            foreach (Borrower borrower in borrowers)
             {
-                if (pair.Value > topCount)
-                {
-                    topId = pair.Key;
-                    topCount = pair.Value;
-                }
-            }
-            if (topCount > 0)
-            {
+                int count = 0;
                 foreach (Loan loan in loans)
                 {
-                    if (loan.BorrowerId == topId)
+                    if (loan.BorrowerId == borrower.Id)
                     {
-                        model.TopBorrower = loan.Borrower.FullName();
-                        model.TopBorrowerLoans = topCount;
-                        break;
+                        count++;
                     }
+                }
+                if (count > model.TopBorrowerLoans)
+                {
+                    model.TopBorrowerLoans = count;
+                    model.TopBorrower = borrower.FullName();
                 }
             }
 
             return View(model);
         }
 
-        /// BookHistory - istorija pozajmica jednog primerka knjige
         public IActionResult BookHistory(int id)
         {
             int userId = CurrentUserId();
@@ -123,7 +107,7 @@ namespace ShelfTrack.Controllers
             }
 
             List<Loan> history = new List<Loan>();
-            foreach (Loan loan in UserLoans())
+            foreach (Loan loan in GetLoans())
             {
                 if (loan.BookCopyId == id)
                 {
@@ -133,10 +117,9 @@ namespace ShelfTrack.Controllers
 
             ViewBag.Heading = "Istorija pozajmica: " + copy.Book.Title;
             ViewBag.ShowBook = false;
-            return View("History", history.OrderByDescending(l => l.LentOn).ToList());
+            return View("History", history);
         }
 
-        /// BorrowerHistory - istorija pozajmica jednog pozajmljivaca
         public IActionResult BorrowerHistory(int id)
         {
             int userId = CurrentUserId();
@@ -147,7 +130,7 @@ namespace ShelfTrack.Controllers
             }
 
             List<Loan> history = new List<Loan>();
-            foreach (Loan loan in UserLoans())
+            foreach (Loan loan in GetLoans())
             {
                 if (loan.BorrowerId == id)
                 {
@@ -157,7 +140,7 @@ namespace ShelfTrack.Controllers
 
             ViewBag.Heading = "Istorija pozajmica: " + borrower.FullName();
             ViewBag.ShowBook = true;
-            return View("History", history.OrderByDescending(l => l.LentOn).ToList());
+            return View("History", history);
         }
     }
 }

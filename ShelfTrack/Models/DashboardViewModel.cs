@@ -1,6 +1,5 @@
 ﻿namespace ShelfTrack.Models
 {
-    /// DashboardViewModel - podaci za kontrolnu tablu
     public class DashboardViewModel
     {
         public int Total { get; set; }

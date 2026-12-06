@@ -1,5 +1,127 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+@model DashboardViewModel
 @{
+    ViewData["Title"] = "Kontrolna tabla";
 }
+
+<div class="page-header">
+    <div>
+        <h1>Kontrolna tabla</h1>
+        <p>Pregled kolekcije i aktivnih pozajmica.</p>
+    </div>
+    <a class="btn btn-primary" asp-controller="Collection" asp-action="Add"><i class="bi bi-plus-lg me-1"></i>Dodaj knjigu</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card h-100"><div class="card-body">
+            <span class="stat-icon bg-primary-subtle text-primary-emphasis"><i class="bi bi-book"></i></span>
+            <div><div class="stat-value">@Model.Total</div><div class="stat-label">Ukupno knjiga</div></div>
+        </div></div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card h-100"><div class="card-body">
+            <span class="stat-icon bg-success-subtle text-success-emphasis"><i class="bi bi-check2-circle"></i></span>
+            <div><div class="stat-value">@Model.Available</div><div class="stat-label">Dostupno</div></div>
+        </div></div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card h-100"><div class="card-body">
+            <span class="stat-icon bg-warning-subtle text-warning-emphasis"><i class="bi bi-arrow-left-right"></i></span>
+            <div><div class="stat-value">@Model.Lent</div><div class="stat-label">Pozajmljeno</div></div>
+        </div></div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card stat-card h-100"><div class="card-body">
+            <span class="stat-icon bg-danger-subtle text-danger-emphasis"><i class="bi bi-exclamation-triangle"></i></span>
+            <div><div id="overdueCount" class="stat-value text-danger">@Model.Overdue</div><div class="stat-label">Kasni</div></div>
+        </div></div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="card h-100">
+            <div class="card-header">Aktivne pozajmice</div>
+            @if (Model.ActiveLoans.Count == 0)
+            {
+                <div class="empty-state">
+                    <i class="bi bi-inbox"></i>
+                    Trenutno nema pozajmljenih knjiga.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr><th>Knjiga</th><th>Pozajmljivač</th><th>Rok</th><th></th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (Loan loan in Model.ActiveLoans)
+                            {
+                                string rowClass = loan.IsOverdue() ? "table-danger" : "";
+                                string title = loan.BookCopy.Book.Title;
+                                <tr class="@rowClass">
+                                    <td>
+                                        <a class="fw-medium text-decoration-none" asp-action="BookHistory" asp-route-id="@loan.BookCopyId">@title</a>
+                                        <div class="small text-muted">od @loan.LentOn.ToString("dd.MM.yyyy")</div>
+                                    </td>
+                                    <td><a class="text-decoration-none" asp-action="BorrowerHistory" asp-route-id="@loan.BorrowerId">@loan.Borrower.FullName()</a></td>
+                                    <td>
+                                        @if (loan.DueDate == null)
+                                        {
+                                            <span class="text-muted">bez roka</span>
+                                        }
+                                        else
+                                        {
+                                            @loan.DueDate.Value.ToString("dd.MM.yyyy")
+                                            if (loan.IsOverdue())
+                                            {
+                                                int days = (DateTime.Today - loan.DueDate.Value.Date).Days;
+                                                <span class="badge text-bg-danger ms-1">kasni @days d.</span>
+                                            }
+                                        }
+                                    </td>
+                                    <td class="text-end text-nowrap">
+                                        <form asp-controller="Loans" asp-action="Return" asp-route-id="@loan.BookCopyId" method="post" class="d-inline">
+                                            <button type="submit" class="btn btn-sm btn-success return-button"><i class="bi bi-check2 me-1"></i>Vraćeno</button>
+                                        </form>
+                                        @if (loan.Borrower.Email != null)
+                                        {
+                                            string subject = Uri.EscapeDataString("Podsetnik: " + title);
+                                            string body = Uri.EscapeDataString("Zdravo " + loan.Borrower.FirstName + ", podsećam te da vratiš knjigu \"" + title + "\". Hvala!");
+                                            <a class="btn btn-sm btn-outline-danger" href="mailto:@loan.Borrower.Email?subject=@subject&body=@body"><i class="bi bi-envelope me-1"></i>Podseti</a>
+                                        }
+                                        else if (loan.Borrower.Phone != null)
+                                        {
+                                            <a class="btn btn-sm btn-outline-danger" href="tel:@loan.Borrower.Phone"><i class="bi bi-telephone me-1"></i>Pozovi</a>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-header">Najčešći pozajmljivač</div>
+            <div class="card-body d-flex align-items-center gap-3">
+                <span class="stat-icon bg-primary-subtle text-primary-emphasis"><i class="bi bi-person-heart"></i></span>
+                @if (Model.TopBorrower != null)
+                {
+                    <div>
+                        <div class="fw-semibold fs-5">@Model.TopBorrower</div>
+                        <div class="stat-label">@Model.TopBorrowerLoans pozajmica ukupno</div>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-muted">Još nema pozajmica.</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

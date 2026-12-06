@@ -1,0 +1,86 @@
+﻿@model List<Book>
+@{
+    ViewData["Title"] = "Administracija";
+    List<int> usedBookIds = ViewBag.UsedBookIds;
+    List<User> users = ViewBag.Users;
+    int currentUserId = ViewBag.CurrentUserId;
+}
+
+<div class="page-header">
+    <div>
+        <h1>Administracija</h1>
+        <p>Katalog knjiga i korisnički nalozi.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="BookForm"><i class="bi bi-plus-lg me-1"></i>Nova knjiga</a>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Katalog knjiga</span>
+                <span class="badge rounded-pill text-bg-light border">@Model.Count</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr><th>Naslov</th><th>ISBN</th><th>Godina</th><th>U kolekciji</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (Book book in Model)
+                        {
+                            bool used = usedBookIds.Contains(book.Id);
+                            <tr>
+                                <td>
+                                    <div class="fw-medium">@book.Title</div>
+                                    <div class="small text-muted">@book.Author</div>
+                                </td>
+                                <td class="text-muted">@book.Isbn13</td>
+                                <td class="text-muted">@book.PublishedYear</td>
+                                <td>@(used ? "Da" : "Ne")</td>
+                                <td class="text-end text-nowrap">
+                                    <a class="btn btn-sm btn-light border" asp-action="BookForm" asp-route-id="@book.Id" title="Izmeni"><i class="bi bi-pencil"></i></a>
+                                    <form asp-action="DeleteBook" asp-route-id="@book.Id" method="post" class="d-inline"
+                                          onsubmit="return confirm('Obrisati knjigu iz kataloga?');">
+                                        <button type="submit" class="btn btn-sm btn-light border text-danger" title="Obriši" disabled="@used"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">Korisnici</div>
+            <ul class="list-group list-group-flush">
+                @foreach (User u in users)
+                {
+                    <li class="list-group-item d-flex align-items-center gap-2">
+                        <i class="bi bi-person-circle text-muted fs-5"></i>
+                        <div class="flex-fill">
+                            <div class="fw-medium">
+                                @u.Username
+                                @if (u.Role == "Admin")
+                                {
+                                    <span class="badge bg-primary-subtle text-primary-emphasis ms-1">Admin</span>
+                                }
+                            </div>
+                            <div class="small text-muted">@u.Email</div>
+                        </div>
+                        @if (u.Id != currentUserId)
+                        {
+                            <form asp-action="DeleteUser" asp-route-id="@u.Id" method="post"
+                                  onsubmit="return confirm('Obrisati korisnika @u.Username i sve njegove podatke?');">
+                                <button type="submit" class="btn btn-sm btn-light border text-danger" title="Obriši"><i class="bi bi-trash"></i></button>
+                            </form>
+                        }
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>
