@@ -3,7 +3,7 @@
     --st-primary: #0f766e;
     --st-primary-dark: #115e59;
     --st-primary-soft: #e6f4f2;
-    --st-bg: #f5f6f8;
+    --st-bg: #eaf0ef;
     --st-border: #e5e7eb;
     --st-text: #1f2937;
     --st-muted: #6b7280;
@@ -74,45 +74,70 @@ main {
 }
 
 .st-navbar {
-    background: #fff;
-    border-bottom: 1px solid var(--st-border);
+    background: var(--st-primary);
+    border-bottom: 1px solid var(--st-primary-dark);
+    box-shadow: 0 1px 4px rgba(15, 118, 110, 0.2);
 }
 
     .st-navbar .navbar-brand {
         font-weight: 700;
-        color: var(--st-text);
+        color: #fff;
         display: flex;
         align-items: center;
         gap: 0.5rem;
     }
 
+        .st-navbar .navbar-brand:hover {
+            color: #fff;
+        }
+
 .st-logo {
     width: 32px;
     height: 32px;
     border-radius: 8px;
-    background: var(--st-primary);
-    color: #fff;
+    background: #fff;
+    color: var(--st-primary);
     display: inline-flex;
     align-items: center;
     justify-content: center;
 }
 
 .st-navbar .nav-link {
-    color: var(--st-muted);
+    color: rgba(255, 255, 255, 0.8);
     font-weight: 500;
     border-radius: 8px;
     padding: 0.4rem 0.75rem !important;
 }
 
     .st-navbar .nav-link:hover {
-        color: var(--st-text);
-        background: var(--st-bg);
+        color: #fff;
+        background: rgba(255, 255, 255, 0.12);
     }
 
     .st-navbar .nav-link.active {
-        color: var(--st-primary);
-        background: var(--st-primary-soft);
+        color: #fff;
+        background: rgba(255, 255, 255, 0.2);
     }
+
+.st-navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+    .st-navbar .navbar-toggler-icon {
+        filter: invert(1) brightness(200%);
+    }
+
+.st-navbar .btn-primary {
+    --bs-btn-bg: #fff;
+    --bs-btn-border-color: #fff;
+    --bs-btn-color: var(--st-primary);
+    --bs-btn-hover-bg: var(--st-primary-soft);
+    --bs-btn-hover-border-color: var(--st-primary-soft);
+    --bs-btn-hover-color: var(--st-primary-dark);
+    --bs-btn-active-bg: var(--st-primary-soft);
+    --bs-btn-active-border-color: var(--st-primary-soft);
+    --bs-btn-active-color: var(--st-primary-dark);
+}
 
 .card {
     --bs-card-bg: #fff;
@@ -264,5 +289,5 @@ tr.overdue td {
     border-top: 1px solid var(--st-border);
     color: var(--st-muted);
     font-size: 0.85rem;
-    background: #fff;
+    background: var(--st-bg);
 }
